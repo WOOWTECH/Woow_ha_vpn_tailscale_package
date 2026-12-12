@@ -38,6 +38,7 @@ jobs:
           bash tailscale/tests/test-headscale-pairing.sh
           bash tailscale/tests/test-login-wait-layout.sh
           bash tailscale/tests/test-tailscaled-signal.sh
+          bash tailscale/tests/test-no-logs.sh
       - name: Shell syntax
         run: |
           set -euo pipefail
