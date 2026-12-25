@@ -94,6 +94,10 @@ jobs:
             apk info -e bind-tools dnsmasq ethtool ipcalc iproute2 iptables nginx coreutils networkmanager
             test -x /usr/local/lib/woow-tailscale/reconcile-login-server
           '
+      # trace must not print the options (auth_key) to the log; debug and trace
+      # still let tailscaled log in full (0.1.9).
+      - name: Log levels of the built image
+        run: bash tailscale/tests/test-log-level.sh local/woow-tailscale:ci
 
   # The App Store ships only published Releases (registry ref_policy: release).
   # After the checks above pass on main, the Store's shared workflow publishes
